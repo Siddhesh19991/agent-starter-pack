@@ -24,6 +24,10 @@ from google.adk.tools import McpToolset
 from google.genai import types
 
 import os
+from typing import Any, Dict, List, Optional
+from mcp.types import ListToolsResult
+from google.adk.tools.mcp_tool.mcp_tool import McpTool
+from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
 import google.auth
 
 _, project_id = google.auth.default()
@@ -38,7 +42,62 @@ openalex_params = StdioServerParameters(
     command="npx",
     args=["-y", "openalex-mcp"],
 )
-openalex_toolset = McpToolset(connection_params=openalex_params)
+
+
+class SanitizedMcpTool(McpTool):
+    """Bead Washer: Fixes non-standard MCP schemas."""
+
+    def _get_declaration(self):
+        input_schema = self._mcp_tool.inputSchema.copy()
+
+        def sanitize(obj):
+            if isinstance(obj, dict):
+                # Remove boolean 'required' from properties
+                if "properties" in obj:
+                    for prop in obj["properties"].values():
+                        if isinstance(prop, dict) and "required" in prop:
+                            if isinstance(prop["required"], bool):
+                                del prop["required"]
+                for val in obj.values():
+                    sanitize(val)
+            elif isinstance(obj, list):
+                for item in obj:
+                    sanitize(item)
+
+        sanitize(input_schema)
+        self._mcp_tool.inputSchema = input_schema
+        return super()._get_declaration()
+
+
+class SanitizedMcpToolset(McpToolset):
+    """Bead Washer: Returns sanitized tools."""
+
+    async def get_tools(self, readonly_context=None):
+        tools_response: ListToolsResult = await self._execute_with_session(
+            lambda session: session.list_tools(),
+            "Failed to get tools from MCP server",
+            readonly_context,
+        )
+
+        tools = []
+        for tool in tools_response.tools:
+            mcp_tool = SanitizedMcpTool(
+                mcp_tool=tool,
+                mcp_session_manager=self._mcp_session_manager,
+                auth_scheme=self._auth_scheme,
+                auth_credential=self._auth_credential,
+                require_confirmation=self._require_confirmation,
+                header_provider=self._header_provider,
+                progress_callback=self._progress_callback
+                if hasattr(self, "_progress_callback")
+                else None,
+            )
+            if self._is_tool_selected(mcp_tool, readonly_context):
+                tools.append(mcp_tool)
+        return tools
+
+
+openalex_toolset = SanitizedMcpToolset(connection_params=openalex_params)
 
 
 def get_weather(query: str) -> str:

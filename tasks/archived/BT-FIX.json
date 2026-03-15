@@ -1,0 +1,15 @@
+{
+  "id": "BT-FIX",
+  "title": "Fix: Instrument Bead Washer for MCP Schema",
+  "description": "Implement a `SanitizedMcpToolset` in `app/agent.py` to strip invalid `required: true` booleans from MCP tool schemas before ADK validation.",
+  "status": "todo",
+  "assigned_to": "polecat",
+  "depends_on": ["BT-002"],
+  "created_at": "2026-03-15T22:20:00Z",
+  "completed_at": null,
+  "witness_report": "",
+  "verification_steps": [
+    "Verify `SanitizedMcpToolset` removes booleans from schemas",
+    "Run `uv run adk run app` and successfully execute an OpenAlex query"
+  ]
+}
