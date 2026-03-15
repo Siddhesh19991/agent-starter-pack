@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Agent Dashboard</h1>
+        <div class="beads-container">
+            <h2>Current Beads</h2>
+            <div class="bead-list">
+                {% for bead in beads %}
+                <div class="bead">
+                    <span class="bead-id">{{ bead.id }}</span>
+                    <span class="bead-status {{ bead.status_class }}">{{ bead.status }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

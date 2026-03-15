@@ -1,0 +1,10 @@
+{
+    "id": "03-add-requests-dependency",
+    "name": "Add Dependency",
+    "description": "Add the `requests` library to the `test-agent/pyproject.toml` to ensure the tool can make HTTP calls.",
+    "dependencies": [],
+    "status": "done",
+    "verification_steps": [
+        "read 'test-agent/pyproject.toml' and confirm 'requests' is listed as a dependency"
+    ]
+}

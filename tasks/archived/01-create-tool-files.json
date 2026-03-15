@@ -1,0 +1,12 @@
+{
+    "id": "01-create-tool-files",
+    "name": "Create Tooling File Structure",
+    "description": "Establish the necessary directories and empty files (`test-agent/app/tools/` and `test-agent/app/tools/openalex.py`).",
+    "dependencies": [],
+    "status": "done",
+    "verification_steps": [
+        "check that the directory 'test-agent/app/tools' exists",
+        "check that the file 'test-agent/app/tools/openalex.py' exists",
+        "check that the file 'test-agent/app/tools/__init__.py' exists"
+    ]
+}

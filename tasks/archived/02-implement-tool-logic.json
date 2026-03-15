@@ -1,0 +1,10 @@
+{
+    "id": "02-implement-tool-logic",
+    "name": "Implement Tool Logic",
+    "description": "Write the Python function `search_openalex` within `openalex.py` to call the external API.",
+    "dependencies": ["01-create-tool-files"],
+    "status": "done",
+    "verification_steps": [
+        "read 'test-agent/app/tools/openalex.py' and confirm it contains the 'search_openalex' function"
+    ]
+}

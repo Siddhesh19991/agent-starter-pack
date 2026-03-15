@@ -1,0 +1,11 @@
+{
+    "id": "05-write-unit-tests",
+    "name": "Write Unit Tests",
+    "description": "Create `test-agent/tests/unit/test_tools.py` and write tests for the `search_openalex` tool, using mocking to avoid actual network calls.",
+    "dependencies": ["02-implement-tool-logic", "03-add-requests-dependency"],
+    "status": "done",
+    "verification_steps": [
+        "check that the file 'test-agent/tests/unit/test_tools.py' exists",
+        "run 'make -C test-agent test' and confirm all tests pass"
+    ]
+}

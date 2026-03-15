@@ -1,0 +1,15 @@
+{
+  "id": "BT-002",
+  "title": "Impl: Register OpenAlex Toolset in Agent",
+  "description": "Instantiate `McpToolset` with OpenAlex parameters and add it to the `root_agent` tools list in `app/agent.py`.",
+  "status": "done",
+  "assigned_to": "polecat",
+  "depends_on": ["BT-001"],
+  "created_at": "2026-03-15T22:16:00Z",
+  "completed_at": "2026-03-15T22:15:00Z",
+  "witness_report": "",
+  "verification_steps": [
+    "Verify `root_agent.tools` contains `openalex_toolset`",
+    "Run `uv run python app/agent.py` and verify no startup errors"
+  ]
+}

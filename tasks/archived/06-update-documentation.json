@@ -1,0 +1,10 @@
+{
+    "id": "06-update-documentation",
+    "name": "Update Documentation",
+    "description": "Add a section to the `test-agent/README.md` file describing the new `search_openalex` tool and its usage.",
+    "dependencies": ["02-implement-tool-logic"],
+    "status": "done",
+    "verification_steps": [
+        "read 'test-agent/README.md' and confirm it contains a section describing the 'search_openalex' tool"
+    ]
+}

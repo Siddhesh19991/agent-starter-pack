@@ -1,0 +1,15 @@
+{
+  "id": "BT-001",
+  "title": "Config: Initialize OpenAlex Toolset Parameters",
+  "description": "Define the connection parameters for the OpenAlex MCP server in `app/agent.py` using `StdioServerParameters`.",
+  "status": "done",
+  "assigned_to": "polecat",
+  "depends_on": [],
+  "created_at": "2026-03-15T22:15:00Z",
+  "completed_at": "2026-03-15T22:12:00Z",
+  "witness_report": "",
+  "verification_steps": [
+    "Verify `mcp` import in `app/agent.py`",
+    "Verify `openalex_params` configuration"
+  ]
+}

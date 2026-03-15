@@ -1,0 +1,10 @@
+{
+    "id": "04-integrate-tool-with-agent",
+    "name": "Integrate Tool",
+    "description": "Modify `test-agent/app/agent.py` to import and register the new `search_openalex` tool with the main agent.",
+    "dependencies": ["02-implement-tool-logic"],
+    "status": "done",
+    "verification_steps": [
+        "read 'test-agent/app/agent.py' and confirm it imports and uses the 'search_openalex' tool"
+    ]
+}

@@ -1,0 +1,67 @@
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #444;
+    text-align: center;
+}
+
+.beads-container {
+    margin-top: 20px;
+}
+
+.bead-list {
+    margin-top: 10px;
+}
+
+.bead {
+    background: #eee;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bead-id {
+    font-weight: bold;
+}
+
+.bead-status {
+    padding: 5px 10px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.8em;
+    text-transform: uppercase;
+}
+
+.bead-status.in-progress {
+    background-color: #3498db;
+}
+
+.bead-status.completed {
+    background-color: #2ecc71;
+}
+
+.bead-status.pending {
+    background-color: #f1c40f;
+}
+
+.bead-status.failed {
+    background-color: #e74c3c;
+}

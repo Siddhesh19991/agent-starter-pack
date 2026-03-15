@@ -1,0 +1,15 @@
+{
+  "id": "BT-003",
+  "title": "Dashboard: Add Gas Town Data Endpoint",
+  "description": "Add the `/dashboard/data` endpoint to `app/fast_api_app.py` to serve Bead information from the `tasks/` directory.",
+  "status": "done",
+  "assigned_to": "polecat",
+  "depends_on": [],
+  "created_at": "2026-03-15T22:17:00Z",
+  "completed_at": "2026-03-15T22:18:00Z",
+  "witness_report": "",
+  "verification_steps": [
+    "Verify `/dashboard/data` endpoint logic in `app/fast_api_app.py`",
+    "Curl `http://localhost:8000/dashboard/data` and verify JSON response"
+  ]
+}
